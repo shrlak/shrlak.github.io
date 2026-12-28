@@ -28,7 +28,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; transition: background .3s, color .3s; }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; transition: background .3s, color .3s; }
 body.locked { overflow: hidden; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -76,7 +76,7 @@ main, .foot, .top { position: relative; z-index: 1; }
 /* Hero */
 .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: clamp(48px, 8vw, 100px) 0 40px; }
 .eyebrow { margin: 0 0 18px; font: 600 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--brand); }
-.hero h1 { font-size: clamp(40px, 6.2vw, 80px); line-height: 1.04; font-weight: 780; letter-spacing: -0.035em; }
+.hero h1 { font-size: clamp(40px, 5.6vw, 74px); line-height: 1.04; font-weight: 780; letter-spacing: -0.035em; }
 .hero h1 .soft { color: var(--ink-3); font-weight: 650; }
 .rotator { display: inline-block; color: var(--brand); }
 #rotate { display: inline-block; transition: opacity .25s, transform .25s; }
@@ -88,7 +88,7 @@ main, .foot, .top { position: relative; z-index: 1; }
 .deck-card { position: absolute; inset: 0 0 46px 0; margin: auto; width: 100%; max-width: 560px; height: calc(100% - 46px);
   border: 1px solid var(--line); border-radius: 18px; overflow: hidden; padding: 0; cursor: pointer; background: var(--card);
   box-shadow: var(--shadow); transform-origin: 50% 100%;
-  transform: translate3d(calc(var(--d) * 22px), calc(var(--d) * -14px), calc(var(--d) * -60px)) rotate(calc(var(--d) * 2.2deg));
+  transform: translate3d(calc(var(--d) * -18px), calc(var(--d) * -14px), calc(var(--d) * -60px)) rotate(calc(var(--d) * -2deg));
   opacity: calc(1 - var(--d) * .22); z-index: calc(10 - var(--d)); transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s; }
 .deck-card img, .deck-card .art { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .deck-card.is-top:hover { transform: translateY(-6px) rotate(-1deg); }

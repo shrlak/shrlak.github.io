@@ -296,6 +296,10 @@
     var b = e.target.closest('[data-open]'); if (b) openViewer(b.getAttribute('data-open'), false);
   });
 
+  function setInert(on) {
+    ['main', '.top', '.foot'].forEach(function (s) { var el = $(s); if (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); } });
+  }
+
   /* ---------- Viewer ---------- */
   var viewer = $('#viewer'), stage = $('#v-stage'), info = $('#v-info');
   var vIndex = -1, vList = [], lastFocus = null, vSize = 'desktop';
@@ -310,6 +314,7 @@
     showProject(tryIt);
     viewer.hidden = false;
     document.body.classList.add('locked');
+    setInert(true);
     requestAnimationFrame(function () { viewer.classList.add('open'); });
     $('[data-close].icon-btn', viewer).focus();
     if (location.hash !== '#p/' + id) history.replaceState(null, '', '#p/' + id);
@@ -387,6 +392,7 @@
     stopSynth();
     setTimeout(function () { viewer.hidden = true; stage.innerHTML = ''; }, reduce ? 0 : 200);
     document.body.classList.remove('locked');
+    setInert(false);
     history.replaceState(null, '', location.pathname + location.search);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
     startDeck();
@@ -453,13 +459,13 @@
   /* ---------- Command palette ---------- */
   var pal = $('#palette'), pq = $('#p-q'), plist = $('#p-list'), pSel = 0, pItems = [];
   function openPalette() {
-    pal.hidden = false; document.body.classList.add('locked');
+    pal.hidden = false; document.body.classList.add('locked'); setInert(true);
     requestAnimationFrame(function () { pal.classList.add('open'); });
     pq.value = ''; drawPalette(); pq.focus();
   }
   function closePalette() {
     pal.classList.remove('open'); pal.hidden = true;
-    if (viewer.hidden) document.body.classList.remove('locked');
+    if (viewer.hidden) { document.body.classList.remove('locked'); setInert(false); }
   }
   function drawPalette() {
     var q = pq.value.trim().toLowerCase();

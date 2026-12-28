@@ -67,10 +67,10 @@ window.PROJECTS = [
     id: 'kccp', name: 'KCCP Attendance', cats: ['web', 'church'],
     tagline: 'Church attendance for two departments in one app.',
     desc: 'Members check in from their phones or a kiosk tablet at church, and admins track attendance for the college and young adults department and the adult department. Each department\u2019s data lives in its own database schema.',
-    points: ['Phone check-in, church kiosk and share-sheet card sign-up', 'Admin panel with Google sign-in', 'Korean and English, light and dark'],
+    points: ['Phone check-in and a church kiosk mode', 'Admin panel for each department', 'Korean and English, light and dark'],
     tags: ['React', 'TypeScript', 'Supabase', 'Tailwind', 'TanStack Query'],
     platform: 'Web \u00b7 Kiosk', updated: '2026-11-24',
-    live: 'https://shrlak.github.io/kccp/', source: 'https://github.com/shrlak/kccp',
+    live: 'https://shrlak.github.io/kccp-attendance/', source: 'https://github.com/shrlak/kccp-attendance',
     shot: 'assets/shots/kccp.jpg', accent: '#3fbf7f'
   },
   {
