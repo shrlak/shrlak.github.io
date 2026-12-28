@@ -256,7 +256,7 @@
     if (reduce) { el.textContent = target; return; }
     var t0 = performance.now();
     (function step(t) {
-      var k = Math.min(1, (t - t0) / 900); k = 1 - Math.pow(1 - k, 3);
+      var k = Math.max(0, Math.min(1, (t - t0) / 900)); k = 1 - Math.pow(1 - k, 3);
       el.textContent = Math.round(target * k);
       if (k < 1) requestAnimationFrame(step);
     })(t0);
