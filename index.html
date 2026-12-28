@@ -2,31 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Spencer Kim · Apps I've built</title>
-  <meta name="description" content="Web apps, games and tools built by Spencer Kim: Moment Cut, 약속의 땅, 빛의 원정대, LightCast, Trip Command Center and Diet Coke Locator." />
-  <meta name="theme-color" content="#f5f1ea" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Web apps, games, desktop apps and hardware projects built by Spencer Kim. Try most of them right on the page." />
+  <meta name="theme-color" content="#f5f1ea" />
   <meta property="og:title" content="Spencer Kim · Apps I've built" />
-  <meta property="og:description" content="Web apps, games and tools by Spencer Kim." />
+  <meta property="og:description" content="Web apps, games, desktop apps and hardware projects by Spencer Kim." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://shrlak.github.io/" />
   <meta property="og:image" content="https://shrlak.github.io/assets/shots/momentcut.jpg" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="spot" aria-hidden="true"></div>
 
   <header class="top">
     <div class="wrap top-inner">
-      <a class="brand" href="#" aria-label="Spencer Kim, home">
+      <a class="brand" href="#" aria-label="Spencer Kim, back to top">
         <span class="mark" aria-hidden="true">SK</span>
         <span class="brand-name">Spencer Kim</span>
       </a>
       <nav class="top-links" aria-label="Main">
         <a href="#work">Projects</a>
-        <a href="#about">About</a>
+        <a href="#stack" class="hide-sm">Stack</a>
+        <a href="#about" class="hide-sm">About</a>
+        <button type="button" class="icon-btn" id="open-palette" aria-label="Search projects" title="Search (Ctrl K)">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <kbd class="hide-sm">⌘K</kbd>
+        </button>
+        <button type="button" class="icon-btn" id="theme" aria-label="Switch color theme" title="Switch theme">
+          <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+          <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+        </button>
         <a class="pill" href="https://github.com/shrlak" rel="noopener">GitHub</a>
       </nav>
     </div>
@@ -34,213 +53,90 @@
 
   <main>
     <section class="hero wrap">
-      <p class="eyebrow">Portfolio · Apps &amp; tools</p>
-      <h1>Things I've built<br /><span class="soft">for people to actually use.</span></h1>
-      <p class="lede">
-        I'm Spencer Kim, a mechanical and biomedical engineering student at Carnegie Mellon.
-        On the side I build web apps and tools: party games for church retreats, a photo booth,
-        a worship presentation app, and a couple of map apps.
-      </p>
-      <dl class="stats">
-        <div><dt>Projects</dt><dd>6</dd></div>
-        <div><dt>Live on the web</dt><dd>5</dd></div>
-        <div><dt>Desktop app</dt><dd>1</dd></div>
-        <div><dt>Players per game</dt><dd>2–10</dd></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Portfolio · Apps &amp; tools</p>
+        <h1>I build <span class="rotator"><span id="rotate">party games</span></span><br /><span class="soft">that people actually use.</span></h1>
+        <p class="lede">
+          I'm Spencer Kim, a mechanical and biomedical engineering student at Carnegie Mellon.
+          On the side I build web apps, games, desktop tools and the odd sensor rig. Most of them
+          run right here, so go ahead and try one.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#work">See the projects <span aria-hidden="true">↓</span></a>
+          <button type="button" class="btn" id="surprise">🎲 Surprise me</button>
+        </div>
+      </div>
+
+      <div class="deck" id="deck" aria-label="Featured projects"></div>
+
+      <dl class="stats" id="stats">
+        <div><dt>Projects</dt><dd data-count="projects">0</dd></div>
+        <div><dt>Try them live</dt><dd data-count="live">0</dd></div>
+        <div><dt>Desktop apps</dt><dd data-count="desktop">0</dd></div>
+        <div><dt>Technologies</dt><dd data-count="tech">0</dd></div>
       </dl>
     </section>
 
     <section id="work" class="work wrap" aria-labelledby="work-title">
       <div class="work-head">
         <h2 id="work-title">Projects</h2>
-        <div class="filters" role="group" aria-label="Filter projects">
-          <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="chip" data-filter="game" aria-pressed="false">Games</button>
-          <button type="button" class="chip" data-filter="tool" aria-pressed="false">Web tools</button>
-          <button type="button" class="chip" data-filter="desktop" aria-pressed="false">Desktop</button>
+        <p class="muted" id="result-count" aria-live="polite"></p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Search apps, tech, anything" autocomplete="off" aria-label="Search projects" />
+          <kbd class="hide-sm">/</kbd>
+        </label>
+        <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
+        <div class="tool-right">
+          <select id="sort" aria-label="Sort projects">
+            <option value="featured">Featured first</option>
+            <option value="recent">Recently updated</option>
+            <option value="name">A to Z</option>
+          </select>
+          <div class="seg" role="group" aria-label="Layout">
+            <button type="button" class="seg-btn is-on" data-view="grid" aria-pressed="true" title="Grid">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span class="sr">Grid</span>
+            </button>
+            <button type="button" class="seg-btn" data-view="list" aria-pressed="false" title="List">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 5h16v3H4zM4 10.5h16v3H4zM4 16h16v3H4z"/></svg><span class="sr">List</span>
+            </button>
+          </div>
         </div>
       </div>
+      <div class="active-tag" id="active-tag" hidden></div>
 
-      <div class="grid">
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>Nothing matches that yet. <button type="button" class="linkish" id="clear">Clear filters</button></p>
+      <noscript><p class="empty">Turn on JavaScript to see the projects, or browse them on <a href="https://github.com/shrlak">GitHub</a>.</p></noscript>
+    </section>
 
-        <!-- Moment Cut -->
-        <article class="card" data-kind="tool" style="--accent:#e2b13c">
-          <a class="shot" href="https://shrlak.github.io/momentcut/" rel="noopener" aria-label="Open Moment Cut">
-            <span class="bar" aria-hidden="true"><i></i><i></i><i></i><b>shrlak.github.io/momentcut</b></span>
-            <img src="assets/shots/momentcut.jpg" width="1280" height="800" loading="lazy" alt="Moment Cut start screen with photo strip frames for Lunar New Year, Birthday, Graduation, Valentine's and Christmas" />
-          </a>
-          <div class="body">
-            <div class="title-row">
-              <h3>Moment Cut</h3>
-              <span class="badge">Web · Phone</span>
-            </div>
-            <p class="tagline">A four-cut photo booth that runs in the browser.</p>
-            <p>Take eight shots with a webcam or phone camera, pick your four favorites, then decorate the strip with themed frames, stickers and text. A QR code sends the finished strip and a video of the shoot straight to your phone.</p>
-            <ul class="points">
-              <li>Seasonal editions: Lunar New Year, Birthday, Graduation, Valentine's, Christmas</li>
-              <li>No install, works on laptop, phone and iPad</li>
-              <li>Original illustrated stickers and music</li>
-            </ul>
-            <ul class="tags" aria-label="Built with">
-              <li>JavaScript</li><li>Canvas</li><li>PWA</li><li>Cloudflare Workers</li><li>Firebase Auth</li>
-            </ul>
-            <div class="actions">
-              <a class="btn primary" href="https://shrlak.github.io/momentcut/" rel="noopener">Open app <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="https://github.com/shrlak/momentcut" rel="noopener">Source</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 약속의 땅 -->
-        <article class="card" data-kind="game" style="--accent:#2f7fe0">
-          <a class="shot" href="https://shrlak.github.io/monopoly/" rel="noopener" aria-label="Open 약속의 땅">
-            <span class="bar" aria-hidden="true"><i></i><i></i><i></i><b>shrlak.github.io/monopoly</b></span>
-            <img src="assets/shots/monopoly.jpg" width="1280" height="800" loading="lazy" alt="약속의 땅 lobby with a name field, eight game tokens and a create-room button" />
-          </a>
-          <div class="body">
-            <div class="title-row">
-              <h3>약속의 땅 <span class="en">The Promised Land</span></h3>
-              <span class="badge">Multiplayer</span>
-            </div>
-            <p class="tagline">An online property-trading board game set in places from the Bible.</p>
-            <p>Players travel from Haran to the New Jerusalem, buying land and building prayer houses and temples. One person makes a room, shares a five-letter code, and 2 to 8 people play together, each on their own phone.</p>
-            <ul class="points">
-              <li>Full classic rules: auctions, mortgages, trades, bankruptcy</li>
-              <li>Unlimited mode for games that run over several days</li>
-              <li>AI players, auto-play for away players, resume with a PIN</li>
-            </ul>
-            <ul class="tags" aria-label="Built with">
-              <li>JavaScript</li><li>Supabase</li><li>Edge Functions</li><li>Realtime</li>
-            </ul>
-            <div class="actions">
-              <a class="btn primary" href="https://shrlak.github.io/monopoly/" rel="noopener">Play <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="https://github.com/shrlak/monopoly" rel="noopener">Source</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 빛의 원정대 -->
-        <article class="card" data-kind="game" style="--accent:#c99a3a">
-          <a class="shot" href="https://shrlak.github.io/retreat-game/" rel="noopener" aria-label="Open 빛의 원정대">
-            <span class="bar" aria-hidden="true"><i></i><i></i><i></i><b>shrlak.github.io/retreat-game</b></span>
-            <img src="assets/shots/retreat-game.jpg" width="1280" height="800" loading="lazy" alt="빛의 원정대 title screen with a glowing candle and a create-room form" />
-          </a>
-          <div class="body">
-            <div class="title-row">
-              <h3>빛의 원정대 <span class="en">Fellowship of Light</span></h3>
-              <span class="badge">Multiplayer</span>
-            </div>
-            <p class="tagline">A hidden-role deduction game for church retreats.</p>
-            <p>Five to ten players join a room on their phones and get a secret role. The light team tries to complete three of five missions while the tempters quietly sabotage them, with team proposals, votes and secret mission cards.</p>
-            <ul class="points">
-              <li>Eight roles plus optional expansion rules the host can toggle</li>
-              <li>Full Korean and English versions</li>
-              <li>Rejoin after a phone locks, host hand-off if the host drops</li>
-            </ul>
-            <ul class="tags" aria-label="Built with">
-              <li>JavaScript</li><li>Supabase</li><li>Edge Functions</li><li>Realtime</li>
-            </ul>
-            <div class="actions">
-              <a class="btn primary" href="https://shrlak.github.io/retreat-game/" rel="noopener">Play <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="https://github.com/shrlak/retreat-game" rel="noopener">Source</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- LightCast -->
-        <article class="card" data-kind="desktop" style="--accent:#1f9d6b">
-          <a class="shot" href="https://github.com/shrlak/LightCast/releases/latest" rel="noopener" aria-label="Download LightCast">
-            <span class="bar" aria-hidden="true"><i></i><i></i><i></i><b>LightCast · Mac &amp; Windows</b></span>
-            <img src="assets/shots/lightcast.jpg" width="1280" height="800" loading="lazy" alt="LightCast slide editor with a ribbon toolbar, slide list and a welcome slide" />
-          </a>
-          <div class="body">
-            <div class="title-row">
-              <h3>LightCast</h3>
-              <span class="badge">macOS · Windows</span>
-            </div>
-            <p class="tagline">Worship presentation software for my church's college and young adults ministry.</p>
-            <p>Edit slides like PowerPoint and present live like ProPresenter. It builds Sunday service and retreat decks from the church's 4:3 templates, and a phone remote lets anyone run the slides from their own phone.</p>
-            <ul class="points">
-              <li>One installer for Mac (Apple Silicon and Intel), one for Windows (x64 and ARM)</li>
-              <li>Auto-updates from GitHub Releases</li>
-              <li>Phone remote as a web app, no install needed</li>
-            </ul>
-            <ul class="tags" aria-label="Built with">
-              <li>Electron</li><li>React</li><li>TypeScript</li><li>Vite</li><li>WebSockets</li>
-            </ul>
-            <div class="actions">
-              <a class="btn primary" href="https://github.com/shrlak/LightCast/releases/latest" rel="noopener">Download <span aria-hidden="true">↓</span></a>
-              <a class="btn" href="https://github.com/shrlak/LightCast" rel="noopener">Source</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Trip Command Center -->
-        <article class="card" data-kind="tool" style="--accent:#4b8cf5">
-          <a class="shot" href="https://shrlak.github.io/tripplanner/" rel="noopener" aria-label="Open Trip Command Center">
-            <span class="bar" aria-hidden="true"><i></i><i></i><i></i><b>shrlak.github.io/tripplanner</b></span>
-            <img src="assets/shots/tripplanner.jpg" width="1280" height="800" loading="lazy" alt="Trip Command Center dashboard with a numbered route, upcoming legs, weather per stop and a day timeline" />
-          </a>
-          <div class="body">
-            <div class="title-row">
-              <h3>Trip Command Center</h3>
-              <span class="badge">Web</span>
-            </div>
-            <p class="tagline">Plan a group trip like an operation, for free.</p>
-            <p>Add every stop and it orders them into the shortest route, schedules arrival times across your days, and shows the forecast at each stop. Day plans, meals, stays and an expense split live in the same dashboard.</p>
-            <ul class="points">
-              <li>Route optimization by car, bike or on foot</li>
-              <li>Timeline playback that animates every group on the map</li>
-              <li>No accounts or API keys, everything saves in the browser</li>
-            </ul>
-            <ul class="tags" aria-label="Built with">
-              <li>React</li><li>Leaflet</li><li>OSRM</li><li>Open-Meteo</li><li>Vitest</li>
-            </ul>
-            <div class="actions">
-              <a class="btn primary" href="https://shrlak.github.io/tripplanner/" rel="noopener">Open app <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="https://github.com/shrlak/tripplanner" rel="noopener">Source</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Diet Coke Locator -->
-        <article class="card" data-kind="tool" style="--accent:#e4202f">
-          <a class="shot" href="https://shrlak.github.io/diet-coke-map/" rel="noopener" aria-label="Open Diet Coke Locator">
-            <span class="bar" aria-hidden="true"><i></i><i></i><i></i><b>shrlak.github.io/diet-coke-map</b></span>
-            <img src="assets/shots/diet-coke-map.jpg" width="1280" height="800" loading="lazy" alt="Diet Coke Locator with a search bar over a street map of Pittsburgh" />
-          </a>
-          <div class="body">
-            <div class="title-row">
-              <h3>Diet Coke Locator</h3>
-              <span class="badge">Web</span>
-            </div>
-            <p class="tagline">Find the nearest store that has the Diet Coke you want.</p>
-            <p>Search Pittsburgh by address, zip code or your location, then filter stores by distance, store type and exact product, from 20 oz bottles to fountain drinks. Sign in to save favorite stores.</p>
-            <ul class="points">
-              <li>Map and list views with street, dark and satellite styles</li>
-              <li>Filters for over 20 Diet Coke products</li>
-              <li>Accounts and saved favorites</li>
-            </ul>
-            <ul class="tags" aria-label="Built with">
-              <li>React</li><li>TypeScript</li><li>Tailwind</li><li>Zustand</li><li>Leaflet</li><li>Supabase</li>
-            </ul>
-            <div class="actions">
-              <a class="btn primary" href="https://shrlak.github.io/diet-coke-map/" rel="noopener">Open app <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="https://github.com/shrlak/diet-coke-map" rel="noopener">Source</a>
-            </div>
-          </div>
-        </article>
-
+    <section id="stack" class="stack wrap" aria-labelledby="stack-title">
+      <div class="work-head">
+        <h2 id="stack-title">What I build with</h2>
+        <p class="muted">Tap a technology to see every project that uses it.</p>
       </div>
-      <p class="empty" hidden>No projects in this group yet.</p>
+      <div class="cloud" id="cloud"></div>
+    </section>
+
+    <section id="timeline" class="timeline wrap" aria-labelledby="tl-title">
+      <div class="work-head">
+        <h2 id="tl-title">2026, month by month</h2>
+        <p class="muted">When each project was last worked on.</p>
+      </div>
+      <ol class="tl" id="tl"></ol>
     </section>
 
     <section id="about" class="about wrap" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
       <div class="about-grid">
         <p>
-          Several of these were made for my church community: two party games for retreats and the
-          slide app we use on Sunday. Almost everything here runs in the browser, so anyone can open it
-          on their phone in a few seconds with nothing to install.
+          Several of these were made for my church community: party games for retreats, the slide
+          tools and the attendance app we use on Sunday. Others came from everyday needs, like planning a
+          trip or finding a Diet Coke. Almost everything runs in the browser, so anyone can open it on
+          their phone in a few seconds with nothing to install.
         </p>
         <ul class="links">
           <li><a href="https://github.com/shrlak" rel="noopener"><span>GitHub</span><b>@shrlak</b></a></li>
@@ -252,9 +148,44 @@
 
   <footer class="foot wrap">
     <p>© <span id="year">2026</span> Spencer Kim</p>
-    <p class="muted">Plain HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+    <p class="muted">Plain HTML, CSS and JavaScript on GitHub Pages. Press <kbd>⌘K</kbd> to jump to any project.</p>
   </footer>
 
-  <script src="script.js" defer></script>
+  <div class="viewer" id="viewer" hidden>
+    <div class="viewer-backdrop" data-close></div>
+    <div class="viewer-panel" role="dialog" aria-modal="true" aria-labelledby="v-title">
+      <div class="v-bar">
+        <div class="v-nav">
+          <button type="button" class="icon-btn" id="v-prev" aria-label="Previous project">←</button>
+          <button type="button" class="icon-btn" id="v-next" aria-label="Next project">→</button>
+        </div>
+        <div class="v-url"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b id="v-url"></b></div>
+        <div class="v-tools">
+          <div class="seg" role="group" aria-label="Preview size" id="v-size">
+            <button type="button" class="seg-btn is-on" data-size="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" class="seg-btn" data-size="phone" aria-pressed="false">Phone</button>
+          </div>
+          <a class="icon-btn" id="v-open" href="#" rel="noopener" target="_blank" aria-label="Open in a new tab" title="Open in a new tab">↗</a>
+          <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="v-body">
+        <div class="v-stage" id="v-stage"></div>
+        <aside class="v-info" id="v-info"></aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="palette" id="palette" hidden>
+    <div class="viewer-backdrop" data-pclose></div>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Jump to a project">
+      <input id="p-q" type="text" placeholder="Jump to a project…" autocomplete="off" aria-label="Search projects" aria-controls="p-list" />
+      <ul id="p-list" role="listbox" aria-label="Projects"></ul>
+      <p class="p-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+    </div>
+  </div>
+
+  <script src="projects.js?v=2"></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>
