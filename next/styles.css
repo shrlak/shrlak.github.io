@@ -308,8 +308,9 @@ select { height: 40px; border-radius: 999px; border: 1px solid var(--line); back
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr; gap: 32px; }
   .deck { height: clamp(260px, 56vw, 420px); }
-  .v-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
-  .v-info { border-left: 0; border-top: 1px solid var(--line); max-height: 40%; }
+  .v-body { display: flex; flex-direction: column; }
+  .v-stage { flex: 1 1 auto; min-height: 0; }
+  .v-info { flex: 0 0 auto; border-left: 0; border-top: 1px solid var(--line); max-height: 38vh; }
   .tl { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 28px; }
   .tl li:nth-child(7) { border-left: 0; }
 }
