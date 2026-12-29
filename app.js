@@ -280,21 +280,96 @@
     $('#work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   });
 
-  /* ---------- Timeline ---------- */
-  var byMonth = {};
-  P.forEach(function (p) { if (p.updated.indexOf('2026') === 0) { var m = +p.updated.split('-')[1]; (byMonth[m] = byMonth[m] || []).push(p); } });
-  var tl = '';
-  for (var m = 1; m <= 12; m++) {
-    var list = (byMonth[m] || []).sort(function (a, b) { return a.updated.localeCompare(b.updated); });
-    tl += '<li class="' + (list.length ? 'has' : '') + '"><span class="tl-m">' + MONTHS[m - 1] + '</span><span class="tl-items">' +
-      list.map(function (p) {
-        return '<button type="button" class="tl-dot" data-open="' + p.id + '" style="--accent:' + p.accent + '" title="' + esc(p.name) + '"><span>' + esc(p.name) + '</span></button>';
-      }).join('') + '</span></li>';
+  /* ---------- Timeline: how long each project took ---------- */
+  var ACTIVE_DAYS = 30;
+  var DAY = 864e5;
+  var today = new Date(); today = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  function toT(d) { var x = d.split('-'); return Date.UTC(+x[0], +x[1] - 1, +x[2]); }
+  function shortDate(t, withYear) {
+    var d = new Date(t); return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + (withYear ? ', ' + d.getUTCFullYear() : '');
   }
-  $('#tl').innerHTML = tl;
-  $('#tl').addEventListener('click', function (e) {
+  function span(days) {
+    if (days < 14) return days + (days === 1 ? ' day' : ' days');
+    if (days < 60) { var w = Math.round(days / 7); return w + ' weeks'; }
+    var m = Math.round(days / 30.4); return m + (m === 1 ? ' month' : ' months');
+  }
+  function isActive(p) { return today - toT(p.end) <= ACTIVE_DAYS * DAY; }
+  var ganttFilter = 'all';
+
+  function renderGantt() {
+    var rows = P.filter(function (p) { return p.start && p.end; });
+    var recent = rows.filter(function (p) { return today - toT(p.end) < 730 * DAY; });
+    var older = rows.filter(function (p) { return recent.indexOf(p) === -1; });
+    var minT = Math.min.apply(null, recent.map(function (p) { return toT(p.start); }));
+    var a = new Date(minT); var axis0 = Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), 1);
+    var b = new Date(today); var axis1 = Date.UTC(b.getUTCFullYear(), b.getUTCMonth() + 1, 1);
+    var total = axis1 - axis0;
+    function pct(t) { return ((t - axis0) / total * 100).toFixed(3); }
+
+    var months = '', grid = '';
+    for (var t = axis0; t < axis1;) {
+      var d = new Date(t), next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1);
+      var label = MONTHS[d.getUTCMonth()] + (d.getUTCMonth() === 0 || t === axis0 ? ' \u2019' + String(d.getUTCFullYear()).slice(2) : '');
+      months += '<span style="left:' + pct(t) + '%;width:' + ((next - t) / total * 100).toFixed(3) + '%">' + label + '</span>';
+      grid += '<i style="left:' + pct(t) + '%"></i>';
+      t = next;
+    }
+    var nowPos = pct(today + DAY / 2);
+
+    var list = recent.slice().sort(function (x, y) { return x.start.localeCompare(y.start) || x.end.localeCompare(y.end); });
+    var activeN = list.filter(isActive).length;
+    if (ganttFilter === 'active') list = list.filter(isActive);
+    if (ganttFilter === 'done') list = list.filter(function (p) { return !isActive(p); });
+
+    var html = '<div class="g-head"><div class="g-label"></div><div class="g-axis">' + months + '</div></div>';
+    html += list.map(function (p) {
+      var s = toT(p.start), e = toT(p.end), days = Math.round((e - s) / DAY) + 1, act = isActive(p);
+      var left = pct(s), width = Math.max(((e + DAY - s) / total * 100), 0.9).toFixed(3);
+      var range = shortDate(s) + (days > 1 ? ' \u2013 ' + shortDate(e) : '');
+      var right = +left + +width > 70;
+      return '<div class="g-row' + (act ? ' is-active' : '') + '" style="--accent:' + p.accent + '">' +
+        '<button type="button" class="g-label" data-open="' + p.id + '"><b>' + esc(p.name) + '</b>' +
+          '<span>' + (act ? '<em class="g-badge">Active</em>' : '') + span(days) + '</span></button>' +
+        '<div class="g-track">' + grid + '<i class="g-now" style="left:' + nowPos + '%"></i>' +
+          '<button type="button" class="g-bar" data-open="' + p.id + '" style="left:' + left + '%;width:' + width + '%" ' +
+            'aria-label="' + esc(p.name) + ', ' + range + ', ' + span(days) + (act ? ', still being updated' : '') + '">' +
+            '<span class="g-tip' + (right ? ' to-left' : '') + '">' + range + (act ? ' \u00b7 still updating' : '') + '</span></button>' +
+        '</div></div>';
+    }).join('');
+    if (!list.length) html += '<p class="empty">Nothing here right now.</p>';
+    if (older.length && ganttFilter !== 'active') {
+      html += '<p class="g-older">Earlier: ' + older.map(function (p) {
+        var s = toT(p.start), e = toT(p.end), days = Math.round((e - s) / DAY) + 1;
+        return '<button type="button" class="linkish" data-open="' + p.id + '">' + esc(p.name) + '</button> (' + shortDate(s, true) + ', ' + span(days) + ')';
+      }).join(' \u00b7 ') + '</p>';
+    }
+    $('#gantt').innerHTML = html;
+    $('#g-count').textContent = activeN + ' of ' + recent.length + ' projects were pushed to GitHub in the last ' + ACTIVE_DAYS + ' days.';
+  }
+  renderGantt();
+  $('#gantt').addEventListener('click', function (e) {
     var b = e.target.closest('[data-open]'); if (b) openViewer(b.getAttribute('data-open'), false);
   });
+  $$('#g-filter [data-g]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      ganttFilter = btn.getAttribute('data-g');
+      $$('#g-filter [data-g]').forEach(function (x) { var on = x === btn; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+      renderGantt();
+    });
+  });
+  /* Refresh last-update dates from GitHub so "Active" stays current. Falls back to the dates in projects.js. */
+  if (window.fetch) {
+    fetch('https://api.github.com/users/shrlak/repos?per_page=100').then(function (r) { return r.ok ? r.json() : null; }).then(function (repos) {
+      if (!repos || !repos.forEach) return;
+      var byName = {}; repos.forEach(function (r) { if (r.pushed_at) byName[r.name.toLowerCase()] = r.pushed_at.slice(0, 10); });
+      var changed = false;
+      P.forEach(function (p) {
+        var d = p.repo && byName[p.repo.toLowerCase()];
+        if (d && d > p.end) { p.end = d; p.updated = d; changed = true; }
+      });
+      if (changed) renderGantt();
+    }).catch(function () {});
+  }
 
   function setInert(on) {
     ['main', '.top', '.foot'].forEach(function (s) { var el = $(s); if (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); } });
