@@ -194,16 +194,6 @@ window.PROJECTS = [
     art: { icon: '\ud83d\udef0\ufe0f', from: '#0b1020', to: '#6366f1' }, accent: '#6366f1'
   },
   {
-    id: 'kccp-app', name: 'KCCP', en: 'Church app, all in one', cats: ['web', 'church'], repo: 'kccp', start: '2026-08-09', end: '2026-09-21',
-    tagline: 'Attendance and worship slides together in one church app.',
-    desc: 'The next step for my church tools. It merges KCCP Attendance and the PPT Generator into one app with both git histories, and how you sign in decides what opens: attendance with a password, slides only with a Google account.',
-    points: ['One sign-in screen that routes you to your area', 'Access rules checked on the server for every route', 'Automatic backups and CI on GitHub Actions'],
-    tags: ['React', 'TypeScript', 'Supabase', 'GitHub Actions'],
-    platform: 'Web', updated: '2026-09-21',
-    source: 'https://github.com/shrlak/kccp',
-    art: { icon: '\u26ea', from: '#1e3a5f', to: '#4f8bd6' }, accent: '#4f8bd6'
-  },
-  {
     id: 'health', name: 'Health Dashboard', cats: ['web'], repo: 'health', start: '2026-09-14', end: '2026-09-20',
     tagline: 'A personal dashboard for Whoop and Apple Health data.',
     desc: 'One web app for laptop and phone with a daily readiness score, sleep, heart and movement tabs, and trends against your own 30-day baseline. Whoop syncs on its own, and a small Mac widget shows the day\u2019s summary on the desktop.',
@@ -212,36 +202,6 @@ window.PROJECTS = [
     platform: 'Web \u00b7 macOS widget', updated: '2026-09-20',
     source: 'https://github.com/shrlak/health',
     art: { icon: '\u2764\ufe0f', from: '#3b0d1a', to: '#ef4f6b' }, accent: '#ef4f6b', note: 'Personal app \u00b7 sign-in required'
-  },
-  {
-    id: 'curation', name: 'Curation', cats: ['web'], repo: 'curation', start: '2026-07-10', end: '2026-07-14',
-    tagline: 'A personal curation site for discovering and comparing products.',
-    desc: 'An animated shopping space I made as a gift, with collection pages, a quick view for each product, a saved list that syncs across devices, and products you can add from any store link.',
-    points: ['Collection pages with quick view', 'Saved list synced with Firestore', 'Light and dark themes, works on iPhone'],
-    tags: ['React', 'Framer Motion', 'Firebase', 'Vite'],
-    platform: 'Web \u00b7 Phone', updated: '2026-07-14',
-    source: 'https://github.com/shrlak/curation',
-    art: { icon: '\ud83d\udecd\ufe0f', from: '#05060b', to: '#8b5cf6' }, accent: '#8b5cf6', note: 'Made as a gift'
-  },
-  {
-    id: 'portfolio', name: 'Engineering Portfolio', cats: ['web'], repo: 'portfolio', start: '2026-04-25', end: '2026-09-21',
-    tagline: 'My mechanical and biomedical engineering portfolio.',
-    desc: 'Research and design work from Carnegie Mellon, with project write-ups, animated diagrams and simulation videos.',
-    points: ['Simulation videos for each project', 'Animated diagrams', 'Built and deployed from GitHub Actions'],
-    tags: ['React', 'TypeScript', 'Tailwind', 'Vite'],
-    platform: 'Web', updated: '2026-09-21',
-    live: 'https://shrlak.github.io/portfolio/', source: 'https://github.com/shrlak/portfolio',
-    art: { icon: '\u2699\ufe0f', from: '#1f2933', to: '#9aa5b1' }, accent: '#6b7c93', embed: true
-  },
-  {
-    id: 'this-site', name: 'shrlak.github.io', en: 'This site', cats: ['web'], repo: 'shrlak.github.io', start: '2026-12-27', end: '2026-12-29',
-    tagline: 'The portfolio you are looking at right now.',
-    desc: 'Plain HTML, CSS and JavaScript with no build step. The cards, the live viewer, search and the timeline are all drawn from one projects file, and the timeline checks GitHub for the latest pushes.',
-    points: ['Try most apps without leaving the page', 'Command palette with \u2318K or Ctrl+K', 'Light and dark themes'],
-    tags: ['JavaScript', 'HTML', 'CSS', 'GitHub Pages'],
-    platform: 'Web', updated: '2026-12-29',
-    source: 'https://github.com/shrlak/shrlak.github.io',
-    art: { icon: '\u2728', from: '#191714', to: '#ff5a36' }, accent: '#ff5a36'
   },
   {
     id: 'planner', name: 'Planner', cats: ['web'], repo: 'planner', start: '2026-12-26', end: '2026-12-26',
@@ -254,16 +214,6 @@ window.PROJECTS = [
     art: { icon: '\ud83d\uddd3\ufe0f', from: '#2d2a26', to: '#c9b79c' }, accent: '#c9b79c'
   },
   {
-    id: 'cctv', name: 'CCTV Viewer', en: 'From 2021', cats: ['web'], repo: 'cctv', start: '2021-07-03', end: '2021-07-03',
-    tagline: 'An early experiment that plays public traffic camera streams.',
-    desc: 'A single page from 2021, built from a public template, that loads live traffic camera video in the browser with video.js.',
-    points: [],
-    tags: ['HTML', 'video.js', 'HLS'],
-    platform: 'Web', updated: '2021-07-03',
-    source: 'https://github.com/shrlak/cctv',
-    art: { icon: '\ud83d\udcf9', from: '#0f172a', to: '#64748b' }, accent: '#64748b', note: 'Early experiment from a template'
-  },
-  {
     id: 'aster', name: 'Aster', en: 'Voice assistant', cats: ['desktop'], private: true, start: '2026-06-26', end: '2026-06-27',
     tagline: 'A voice-first personal AI assistant that runs on my own computer.',
     desc: 'One shared agent core with text, push-to-talk voice and a quiet background check-in all feeding into it. It can use tools, remembers facts across restarts, asks before any action that matters, and has a kill switch, an audit log and a running cost meter.',
@@ -271,15 +221,6 @@ window.PROJECTS = [
     tags: ['Python', 'Claude API', 'Deepgram', 'ElevenLabs'],
     platform: 'Desktop \u00b7 local web', updated: '2026-06-27',
     shot: 'assets/shots/aster.jpg', accent: '#d98e5a', note: 'Private code \u00b7 snapshot uses a sample conversation'
-  },
-  {
-    id: 'chatbot', name: 'Chatbot', cats: ['web'], private: true, start: '2026-04-06', end: '2026-04-06',
-    tagline: 'An AI chat app that works with several model providers.',
-    desc: 'My starting point for a web chatbot, set up from Vercel\u2019s open-source Next.js template. It streams replies, saves chat history and files, signs users in, and can switch between models from different providers.',
-    points: ['Streaming chat with saved history', 'Switch between AI models', 'Sign-in and file uploads'],
-    tags: ['Next.js', 'TypeScript', 'AI SDK', 'Tailwind'],
-    platform: 'Web', updated: '2026-04-06',
-    shot: 'assets/shots/chatbot.jpg', accent: '#a3a3a3', note: 'Private code \u00b7 based on Vercel\u2019s open-source template'
   },
   {
     id: 'money', name: 'money', en: '\uac00\uacc4\ubd80 \u00b7 Budget tracker', cats: ['web'], private: true, start: '2026-07-27', end: '2026-08-03',
@@ -290,5 +231,4 @@ window.PROJECTS = [
     platform: 'Web \u00b7 Phone', updated: '2026-08-03',
     shot: 'assets/shots/money.jpg', accent: '#4ecdb6', note: 'Private code \u00b7 snapshot uses sample numbers'
   }
-
 ];
