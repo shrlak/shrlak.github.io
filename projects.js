@@ -184,6 +184,16 @@ window.PROJECTS = [
     art: { icon: '\ud83e\udded', from: '#111827', to: '#10b981' }, accent: '#10b981'
   },
   {
+    id: 'ai-command-center', name: 'AI Command Center', cats: ['desktop'], repo: 'ai-command-center', start: '2026-12-24', end: '2026-12-29',
+    tagline: 'One Mac app for your Claude, ChatGPT, Gemini and Grok chats.',
+    desc: 'Every chat in one place with whose turn it is, how much of each plan is left, your projects, and group chats where the AIs work on something together. It talks to each AI through its own command-line tool, signed in with your plan, so nothing is billed per use.',
+    points: ['Plan limits for every AI at a glance', 'Group chats between the AIs', 'Updates itself from GitHub Releases'],
+    tags: ['Electron', 'JavaScript', 'Node.js', 'GitHub Actions'],
+    platform: 'macOS', updated: '2026-12-29',
+    download: 'https://github.com/shrlak/ai-command-center/releases/latest', source: 'https://github.com/shrlak/ai-command-center',
+    art: { icon: '\ud83d\udef0\ufe0f', from: '#0b1020', to: '#6366f1' }, accent: '#6366f1'
+  },
+  {
     id: 'kccp-app', name: 'KCCP', en: 'Church app, all in one', cats: ['web', 'church'], repo: 'kccp', start: '2026-08-09', end: '2026-09-21',
     tagline: 'Attendance and worship slides together in one church app.',
     desc: 'The next step for my church tools. It merges KCCP Attendance and the PPT Generator into one app with both git histories, and how you sign in decides what opens: attendance with a password, slides only with a Google account.',
