@@ -434,3 +434,9 @@ select { height: 40px; border-radius: 999px; border: 1px solid var(--line); back
 .deck-card { transform: translate3d(0, calc(var(--d) * -16px), 0) scale(calc(1 - var(--d) * .05)); transform-origin: 50% 0; }
 .deck-card.is-top:hover { transform: translateY(-6px); }
 .deck { margin-top: 48px; }
+.g-axis em { font-style: normal; }
+@media (max-width: 640px) {
+  .gantt { --lab: 118px; }
+  .g-axis em { display: none; }
+  .g-label b { white-space: normal; line-height: 1.2; overflow: visible; }
+}

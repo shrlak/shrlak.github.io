@@ -309,7 +309,7 @@
     var months = '', grid = '';
     for (var t = axis0; t < axis1;) {
       var d = new Date(t), next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1);
-      var label = MONTHS[d.getUTCMonth()] + (d.getUTCMonth() === 0 || t === axis0 ? ' \u2019' + String(d.getUTCFullYear()).slice(2) : '');
+      var label = MONTHS[d.getUTCMonth()] + (d.getUTCMonth() === 0 || t === axis0 ? '<em> \u2019' + String(d.getUTCFullYear()).slice(2) + '</em>' : '');
       months += '<span style="left:' + pct(t) + '%;width:' + ((next - t) / total * 100).toFixed(3) + '%">' + label + '</span>';
       grid += '<i style="left:' + pct(t) + '%"></i>';
       t = next;
@@ -344,7 +344,7 @@
       }).join(' \u00b7 ') + '</p>';
     }
     $('#gantt').innerHTML = html;
-    $('#g-count').textContent = activeN + ' of ' + recent.length + ' projects were pushed to GitHub in the last ' + ACTIVE_DAYS + ' days.';
+    $('#g-count').textContent = activeN + ' of ' + rows.length + ' projects were pushed to GitHub in the last ' + ACTIVE_DAYS + ' days.';
   }
   renderGantt();
   $('#gantt').addEventListener('click', function (e) {
