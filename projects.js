@@ -262,5 +262,33 @@ window.PROJECTS = [
     platform: 'Web', updated: '2021-07-03',
     source: 'https://github.com/shrlak/cctv',
     art: { icon: '\ud83d\udcf9', from: '#0f172a', to: '#64748b' }, accent: '#64748b', note: 'Early experiment from a template'
+  },
+  {
+    id: 'aster', name: 'Aster', en: 'Voice assistant', cats: ['desktop'], private: true, start: '2026-06-26', end: '2026-06-27',
+    tagline: 'A voice-first personal AI assistant that runs on my own computer.',
+    desc: 'One shared agent core with text, push-to-talk voice and a quiet background check-in all feeding into it. It can use tools, remembers facts across restarts, asks before any action that matters, and has a kill switch, an audit log and a running cost meter.',
+    points: ['Talk to it with push-to-talk voice or type', 'Asks for approval before gated actions', 'Local web UI with notices and a kill switch'],
+    tags: ['Python', 'Claude API', 'Deepgram', 'ElevenLabs'],
+    platform: 'Desktop \u00b7 local web', updated: '2026-06-27',
+    shot: 'assets/shots/aster.jpg', accent: '#d98e5a', note: 'Private code \u00b7 snapshot uses a sample conversation'
+  },
+  {
+    id: 'chatbot', name: 'Chatbot', cats: ['web'], private: true, start: '2026-04-06', end: '2026-04-06',
+    tagline: 'An AI chat app that works with several model providers.',
+    desc: 'My starting point for a web chatbot, set up from Vercel\u2019s open-source Next.js template. It streams replies, saves chat history and files, signs users in, and can switch between models from different providers.',
+    points: ['Streaming chat with saved history', 'Switch between AI models', 'Sign-in and file uploads'],
+    tags: ['Next.js', 'TypeScript', 'AI SDK', 'Tailwind'],
+    platform: 'Web', updated: '2026-04-06',
+    shot: 'assets/shots/chatbot.jpg', accent: '#a3a3a3', note: 'Private code \u00b7 based on Vercel\u2019s open-source template'
+  },
+  {
+    id: 'money', name: 'money', en: '\uac00\uacc4\ubd80 \u00b7 Budget tracker', cats: ['web'], private: true, start: '2026-07-27', end: '2026-08-03',
+    tagline: 'A personal budget dashboard that pulls in bank and card transactions on its own.',
+    desc: 'Transactions sync automatically through Plaid into a Cloudflare database, and the same worker serves the dashboard: monthly income, spending and balance, a daily flow chart, spending by category, and a searchable transaction list. It opens with a password, Face ID or a fingerprint.',
+    points: ['Automatic bank and card sync, plus CSV and manual entry', 'Categories sorted by merchant name', 'Dollar and won views'],
+    tags: ['React', 'Vite', 'Cloudflare Workers', 'D1', 'Plaid'],
+    platform: 'Web \u00b7 Phone', updated: '2026-08-03',
+    shot: 'assets/shots/money.jpg', accent: '#4ecdb6', note: 'Private code \u00b7 snapshot uses sample numbers'
   }
+
 ];

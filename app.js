@@ -127,9 +127,10 @@
     else if (p.synth) actions.push('<button type="button" class="btn primary" data-try="' + p.id + '">Play a demo <span aria-hidden="true">♪</span></button>');
     if (p.live) actions.push('<a class="btn' + (p.embed ? '' : ' primary') + '" href="' + esc(p.live) + '" rel="noopener">' + esc(p.cta || 'Open app') + ' <span aria-hidden="true">↗</span></a>');
     if (p.download) actions.push('<a class="btn primary" href="' + esc(p.download) + '" rel="noopener">Download <span aria-hidden="true">↓</span></a>');
-    actions.push('<a class="btn ghost" href="' + esc(p.source) + '" rel="noopener">Source</a>');
+    if (p.source) actions.push('<a class="btn ghost" href="' + esc(p.source) + '" rel="noopener">Source</a>');
+    if (!actions.length) actions.push('<button type="button" class="btn" data-open="' + p.id + '">See the snapshot</button>');
 
-    var badge = p.live ? '<span class="live-dot" title="Live on the web">Live</span>' : (p.download ? '<span class="live-dot dl">Download</span>' : '<span class="live-dot src">Source</span>');
+    var badge = p.live ? '<span class="live-dot" title="Live on the web">Live</span>' : (p.download ? '<span class="live-dot dl">Download</span>' : (p.private ? '<span class="live-dot priv" title="The code is private">Private</span>' : '<span class="live-dot src">Source</span>'));
 
     return '<article class="card" data-id="' + p.id + '" style="--accent:' + p.accent + '">' +
       '<button type="button" class="shot" data-open="' + p.id + '" aria-label="' + esc('Show details for ' + p.name) + '">' +
@@ -399,9 +400,11 @@
   function showProject(tryIt) {
     var p = vList[vIndex];
     viewer.style.setProperty('--accent', p.accent);
-    $('#v-url').textContent = p.live ? host(p.live) : host(p.source);
+    $('#v-url').textContent = p.live ? host(p.live) : (p.source ? host(p.source) : p.platform + ' \u00b7 private code');
     var open = $('#v-open');
-    open.href = p.live || p.download || p.source;
+    var openHref = p.live || p.download || p.source;
+    open.hidden = !openHref;
+    if (openHref) open.href = openHref;
     open.setAttribute('aria-label', 'Open ' + p.name + ' in a new tab');
     var canEmbed = p.embed && p.live;
     $('#v-size').hidden = !canEmbed;
@@ -433,7 +436,7 @@
       '<div class="actions">' +
         (p.live ? '<a class="btn primary" href="' + esc(p.live) + '" rel="noopener" target="_blank">' + esc(p.cta || 'Open app') + ' ↗</a>' : '') +
         (p.download ? '<a class="btn primary" href="' + esc(p.download) + '" rel="noopener" target="_blank">Download ↓</a>' : '') +
-        '<a class="btn ghost" href="' + esc(p.source) + '" rel="noopener" target="_blank">Source</a>' +
+        (p.source ? '<a class="btn ghost" href="' + esc(p.source) + '" rel="noopener" target="_blank">Source</a>' : '') +
       '</div>' +
       (canEmbed ? '<p class="tiny muted">Some features, like the camera or sign-in, work best in a new tab.</p>' : '') +
       '<p class="tiny muted v-count">' + (vIndex + 1) + ' of ' + vList.length + ' · use ← → to browse</p>';
