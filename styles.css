@@ -441,3 +441,4 @@ select { height: 40px; border-radius: 999px; border: 1px solid var(--line); back
   .g-label b { white-space: normal; line-height: 1.2; overflow: visible; }
 }
 .live-dot.priv::before { background: #a78bfa; box-shadow: none; animation: none; }
+#v-open[hidden] { display: none; }
