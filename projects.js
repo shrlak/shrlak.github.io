@@ -197,7 +197,7 @@ window.PROJECTS = [
     id: 'ai-command-center', name: 'AI Command Center', cats: ['desktop'], repo: 'ai-command-center', start: '2026-12-24', end: '2026-12-30',
     tagline: 'One Mac app for your Claude, ChatGPT, Gemini and Grok chats.',
     desc: 'Every chat in one place with whose turn it is, how much of each plan is left, your projects, and group chats where the AIs work on something together. It talks to each AI through that company\u2019s own command-line tool, signed in with your plan, so nothing is billed per use.',
-    points: ['Plan limits for every AI at a glance', 'Group chats between the AIs, and two chats side by side', 'Updates itself, with no extra account and no tracking'],
+    points: ['Plan limits for every AI at a glance', 'Group chats between the AIs, and two chats side by side', 'A queue that works through your tasks at night', 'A page for each class or lab, flashcards and every file in one place', 'Updates itself, with no extra account and no tracking'],
     tags: ['SwiftUI', 'Xcode', 'Node.js', 'SQLite', 'GitHub Actions'],
     platform: 'macOS 15+ \u00b7 Apple silicon', updated: '2026-12-30',
     download: 'https://github.com/shrlak/ai-command-center/releases/latest/download/AI-Command-Center.dmg', source: 'https://github.com/shrlak/ai-command-center',
