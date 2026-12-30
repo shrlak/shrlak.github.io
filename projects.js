@@ -140,8 +140,8 @@ window.PROJECTS = [
     points: ['Smooth 3D case with shadows, battery levels, the status light and your engraving', 'Predicts your movement across the Bluetooth delay, tuned on recordings of a real case', 'Built-in simulation to try it without AirPods'],
     tags: ['Swift', 'SwiftUI', 'SceneKit', 'Core Motion', 'Bluetooth', 'Sensors'],
     platform: 'macOS 15+ \u00b7 Apple silicon', updated: '2026-12-30',
-    source: 'https://github.com/shrlak/PodMouse',
-    shot: 'assets/shots/podmouse.jpg', accent: '#7d93b0', note: 'Snapshot shows the simulation. Early version, tested in simulation and on recorded motion. The closed case works through an unofficial method built on AirPointer by Andy Gao. An independent app, not made or endorsed by Apple.'
+    download: 'https://github.com/shrlak/PodMouse/releases/latest/download/PodMouse.dmg', source: 'https://github.com/shrlak/PodMouse',
+    shot: 'assets/shots/podmouse.jpg', accent: '#7d93b0', note: 'Snapshot shows the simulation. Early version, tested in simulation and on recorded motion, not yet with AirPods connected. Not notarized by Apple, so the first launch needs Open Anyway in Privacy & Security. The closed case works through an unofficial method built on AirPointer by Andy Gao. An independent app, not made or endorsed by Apple.'
   },
   {
     id: 'ai-usage-widget', name: 'AI Usage Widget', cats: ['desktop'], repo: 'ai-usage-widget', start: '2026-10-26', end: '2026-10-26',
