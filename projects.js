@@ -224,6 +224,16 @@ window.PROJECTS = [
     art: { icon: '\ud83d\uddd3\ufe0f', from: '#2d2a26', to: '#c9b79c' }, accent: '#c9b79c'
   },
   {
+    id: 'trackpad-controls', name: 'Trackpad Controls', cats: ['desktop'], repo: 'trackpad_controls', start: '2026-12-30', end: '2026-12-30',
+    tagline: 'A brand-new project, started on Dec 30, 2026.',
+    desc: 'The repository is set up and the first code is still on the way.',
+    points: [],
+    tags: [],
+    platform: 'Coming soon', updated: '2026-12-30',
+    source: 'https://github.com/shrlak/trackpad_controls',
+    art: { icon: '\ud83d\udc46', from: '#1f2933', to: '#5b8def' }, accent: '#5b8def'
+  },
+  {
     id: 'aster', name: 'Aster', en: 'Voice assistant', cats: ['desktop'], private: true, start: '2026-06-26', end: '2026-06-27',
     tagline: 'A voice-first personal AI assistant that runs on my own computer.',
     desc: 'One shared agent core with text, push-to-talk voice and a quiet background check-in all feeding into it. It can use tools, remembers facts across restarts, asks before any action that matters, and has a kill switch, an audit log and a running cost meter.',
