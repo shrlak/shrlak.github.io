@@ -225,13 +225,13 @@ window.PROJECTS = [
   },
   {
     id: 'trackpad-controls', name: 'Trackpad Controls', cats: ['desktop'], repo: 'trackpad_controls', start: '2026-12-30', end: '2026-12-30',
-    tagline: 'A brand-new project, started on Dec 30, 2026.',
-    desc: 'The repository is set up and the first code is still on the way.',
-    points: [],
-    tags: [],
-    platform: 'Coming soon', updated: '2026-12-30',
-    source: 'https://github.com/shrlak/trackpad_controls',
-    art: { icon: '\ud83d\udc46', from: '#1f2933', to: '#5b8def' }, accent: '#5b8def'
+    tagline: 'Hold a key, and your Mac\u2019s trackpad becomes a control pad.',
+    desc: 'While you hold the right \u2318 key, slide an edge for volume or brightness, tap a button along the top, or draw a shape to run a shortcut. Let go, and it\u2019s a normal trackpad again. Every app can have its own layout.',
+    points: ['47 ready-made layouts, including Safari, Final Cut Pro, MATLAB and Autodesk Fusion', 'Teach it your own shapes by drawing them three times', 'Try It shows how each touch is read without running anything', 'No network code, so nothing you do leaves your Mac'],
+    tags: ['Rust', 'Tauri', 'React', 'TypeScript', 'GitHub Actions'],
+    platform: 'macOS 14+', updated: '2026-12-30',
+    download: 'https://github.com/shrlak/trackpad_controls/releases/latest/download/Trackpad-Controls.dmg', source: 'https://github.com/shrlak/trackpad_controls',
+    shot: 'assets/shots/trackpad-controls.jpg', accent: '#0d7d69', note: 'Early version, not notarized by Apple, so the first launch needs Open Anyway in Privacy & Security. Inspired by ZincWolf Trackpad and written from scratch. An independent app, not made or endorsed by ZincWolf or Apple.'
   },
   {
     id: 'aster', name: 'Aster', en: 'Voice assistant', cats: ['desktop'], private: true, start: '2026-06-26', end: '2026-06-27',
