@@ -134,6 +134,15 @@ window.PROJECTS = [
     art: { icon: '\u26bd', from: '#0f5132', to: '#34b26b' }, accent: '#34b26b'
   },
   {
+    id: 'podmouse', name: 'PodMouse', cats: ['desktop', 'hardware'], private: true, start: '2026-12-29', end: '2026-12-30',
+    tagline: 'Turns AirPods into a mouse for your Mac, even shut in their case.',
+    desc: 'Turn the closed AirPods case in your hand to move the pointer, tap the front to click and tap the back to right-click. With the AirPods in your ears, turn your head and press the stem instead. A live 3D model of the case moves along with the real one.',
+    points: ['Smooth 3D case with shadows, battery levels, the status light and your engraving', 'Predicts your movement across the Bluetooth delay, tuned on recordings of a real case', 'Built-in simulation to try it without AirPods'],
+    tags: ['Swift', 'SwiftUI', 'SceneKit', 'Core Motion', 'Bluetooth', 'Sensors'],
+    platform: 'macOS 15+ \u00b7 Apple silicon', updated: '2026-12-30',
+    shot: 'assets/shots/podmouse.jpg', accent: '#7d93b0', note: 'Private code \u00b7 snapshot shows the simulation. Early version, tested in simulation and on recorded motion. The closed case works through an unofficial method built on AirPointer by Andy Gao. An independent app, not made or endorsed by Apple.'
+  },
+  {
     id: 'ai-usage-widget', name: 'AI Usage Widget', cats: ['desktop'], repo: 'ai-usage-widget', start: '2026-10-26', end: '2026-10-26',
     tagline: 'A small always-on-top widget for Claude and Codex usage.',
     desc: 'Shows how much of your 5-hour and weekly limits are left and when they reset, the tokens you\u2019ve used today, and what each running session is doing right now. Drag it anywhere and it remembers the spot.',
