@@ -184,14 +184,14 @@ window.PROJECTS = [
     art: { icon: '\ud83e\udded', from: '#111827', to: '#10b981' }, accent: '#10b981'
   },
   {
-    id: 'ai-command-center', name: 'AI Command Center', cats: ['desktop'], repo: 'ai-command-center', start: '2026-12-24', end: '2026-12-29',
+    id: 'ai-command-center', name: 'AI Command Center', cats: ['desktop'], repo: 'ai-command-center', start: '2026-12-24', end: '2026-12-30',
     tagline: 'One Mac app for your Claude, ChatGPT, Gemini and Grok chats.',
-    desc: 'Every chat in one place with whose turn it is, how much of each plan is left, your projects, and group chats where the AIs work on something together. It talks to each AI through its own command-line tool, signed in with your plan, so nothing is billed per use.',
-    points: ['Plan limits for every AI at a glance', 'Group chats between the AIs', 'Updates itself from GitHub Releases'],
-    tags: ['Electron', 'JavaScript', 'Node.js', 'GitHub Actions'],
-    platform: 'macOS', updated: '2026-12-29',
-    download: 'https://github.com/shrlak/ai-command-center/releases/latest', source: 'https://github.com/shrlak/ai-command-center',
-    art: { icon: '\ud83d\udef0\ufe0f', from: '#0b1020', to: '#6366f1' }, accent: '#6366f1'
+    desc: 'Every chat in one place with whose turn it is, how much of each plan is left, your projects, and group chats where the AIs work on something together. It talks to each AI through that company\u2019s own command-line tool, signed in with your plan, so nothing is billed per use.',
+    points: ['Plan limits for every AI at a glance', 'Group chats between the AIs, and two chats side by side', 'Updates itself, with no extra account and no tracking'],
+    tags: ['SwiftUI', 'Xcode', 'Node.js', 'SQLite', 'GitHub Actions'],
+    platform: 'macOS 15+ \u00b7 Apple silicon', updated: '2026-12-30',
+    download: 'https://github.com/shrlak/ai-command-center/releases/latest/download/AI-Command-Center.dmg', source: 'https://github.com/shrlak/ai-command-center',
+    shot: 'assets/shots/ai-command-center.jpg', accent: '#6366f1', note: 'First start: macOS asks you to allow it once in System Settings, Privacy & Security. An independent app, not made or endorsed by Anthropic, OpenAI, Google or xAI.'
   },
   {
     id: 'health', name: 'Health Dashboard', cats: ['web'], repo: 'health', start: '2026-09-14', end: '2026-09-20',
